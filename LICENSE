@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-External Dataset & Model Attribution Notice:
-- Free Spoken Digit Dataset (FSDD) is NOT bundled in this repository and is
-  governed separately by CC BY-SA 4.0 (https://github.com/Jakobovski/free-spoken-digit-dataset).
-- Pretrained Wav2Vec2-Base-960h (Meta) and Whisper Base EN (OpenAI) weights are
-  NOT bundled and are subject to their respective upstream model licenses.

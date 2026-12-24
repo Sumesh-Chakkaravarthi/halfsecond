@@ -7,7 +7,7 @@ run:
 	./$(STUDIO_DIR)/start.sh
 
 test:
-	cd $(STUDIO_DIR) && $(PYTHON) -m pytest tests/test_backend.py -v
+	cd $(STUDIO_DIR) && $(PYTHON) -m pytest tests/test_backend.py -W error -v
 
 static:
 	cd $(STUDIO_DIR) && $(PYTHON) tests/verify_static.py

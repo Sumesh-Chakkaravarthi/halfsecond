@@ -6,7 +6,7 @@
 
 **A voice app can recover just 500 milliseconds of a broken sentence. Which part should it ask for — and when would another listen make things worse?**
 
-[![CI](https://github.com/OWNER/halfsecond/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/Sumesh-Chakkaravarthi/halfsecond/actions/workflows/ci.yml/badge.svg)](https://github.com/Sumesh-Chakkaravarthi/halfsecond/actions/workflows/ci.yml)
 [![Python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-38bdf8?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Temporal%20Transformer-a78bfa?style=flat-square&logo=pytorch&logoColor=white)](halfsecond-studio/backend/neural_selector.py)
 [![WebGL2 Zero-Build](https://img.shields.io/badge/WebGL2-GLSL%20ES%203.00%20Zero--Build-8ef4cf?style=flat-square)](halfsecond-studio/frontend/index.html)
@@ -155,6 +155,6 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full details and diagrams.
 ---
 
 ## License & Attribution
-- Code & Studio: [MIT License](LICENSE) — © 2026 Sumesh Chakkaravarthi Purushothaman.
+- Code & Studio: [MIT License](LICENSE) — © 2026 Sumesh Chakkaravarthi Purushothaman. Third-party attributions: [NOTICE](NOTICE).
 - External FSDD dataset (not bundled): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) by Zohar Jackson & contributors.
 - External pretrained models (not bundled): `facebook/wav2vec2-base-960h` (Meta) and `openai/whisper-base.en` (OpenAI).

@@ -6,6 +6,8 @@ authors:
   - given-names: "Sumesh Chakkaravarthi"
     family-names: "Purushothaman"
 license: MIT
+repository-code: "https://github.com/Sumesh-Chakkaravarthi/halfsecond"
+url: "https://github.com/Sumesh-Chakkaravarthi/halfsecond"
 date-released: "2026-12-24"
 keywords:
   - speech-recognition

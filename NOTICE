@@ -1,0 +1,9 @@
+HalfSecond — Third-Party Dataset & Model Attribution Notice
+
+- Code & HalfSecond Studio: MIT License (see LICENSE).
+- Free Spoken Digit Dataset (FSDD) is NOT bundled in this repository and is
+  governed separately by CC BY-SA 4.0:
+  https://github.com/Jakobovski/free-spoken-digit-dataset
+- Pretrained Wav2Vec2-Base-960h (Meta) and Whisper Base EN (OpenAI) weights are
+  NOT bundled in this repository and remain subject to their respective upstream
+  model licenses.
