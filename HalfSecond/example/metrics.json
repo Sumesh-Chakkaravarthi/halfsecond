@@ -1,0 +1,116 @@
+{
+  "seed": 42,
+  "cost_per_request": 0.025,
+  "thresholds": {
+    "random": 0.108985125813301,
+    "largest_loss": 0.15314109946388693,
+    "least_confident": 0.031041142887703876,
+    "loss_x_uncertainty": 0.004788363806575897,
+    "uncertain_damaged": -1.0,
+    "learned": 0.0902326046762686
+  },
+  "before": 0.3825,
+  "all_three_original": 0.7575,
+  "oracle_optional": 0.69,
+  "forced": {
+    "random": {
+      "exact_match": 0.47833333333333333,
+      "fixed": 119,
+      "broken": 4,
+      "requests": 1200,
+      "fields": 1200,
+      "mean_extra_ms": 500.0
+    },
+    "largest_loss": {
+      "exact_match": 0.6483333333333333,
+      "fixed": 325,
+      "broken": 6,
+      "requests": 1200,
+      "fields": 1200,
+      "mean_extra_ms": 500.0
+    },
+    "least_confident": {
+      "exact_match": 0.5783333333333334,
+      "fixed": 244,
+      "broken": 9,
+      "requests": 1200,
+      "fields": 1200,
+      "mean_extra_ms": 500.0
+    },
+    "loss_x_uncertainty": {
+      "exact_match": 0.6508333333333334,
+      "fixed": 330,
+      "broken": 8,
+      "requests": 1200,
+      "fields": 1200,
+      "mean_extra_ms": 500.0
+    },
+    "uncertain_damaged": {
+      "exact_match": 0.62,
+      "fixed": 295,
+      "broken": 10,
+      "requests": 1200,
+      "fields": 1200,
+      "mean_extra_ms": 500.0
+    },
+    "learned": {
+      "exact_match": 0.6566666666666666,
+      "fixed": 338,
+      "broken": 9,
+      "requests": 1200,
+      "fields": 1200,
+      "mean_extra_ms": 500.0
+    }
+  },
+  "optional": {
+    "random": {
+      "exact_match": 0.47833333333333333,
+      "fixed": 119,
+      "broken": 4,
+      "requests": 1200,
+      "fields": 1200,
+      "mean_extra_ms": 500.0
+    },
+    "largest_loss": {
+      "exact_match": 0.6483333333333333,
+      "fixed": 325,
+      "broken": 6,
+      "requests": 994,
+      "fields": 1200,
+      "mean_extra_ms": 414.1666666666667
+    },
+    "least_confident": {
+      "exact_match": 0.5783333333333334,
+      "fixed": 244,
+      "broken": 9,
+      "requests": 1199,
+      "fields": 1200,
+      "mean_extra_ms": 499.5833333333333
+    },
+    "loss_x_uncertainty": {
+      "exact_match": 0.65,
+      "fixed": 329,
+      "broken": 8,
+      "requests": 1024,
+      "fields": 1200,
+      "mean_extra_ms": 426.6666666666667
+    },
+    "uncertain_damaged": {
+      "exact_match": 0.62,
+      "fixed": 295,
+      "broken": 10,
+      "requests": 1029,
+      "fields": 1200,
+      "mean_extra_ms": 428.75
+    },
+    "learned": {
+      "exact_match": 0.6583333333333333,
+      "fixed": 338,
+      "broken": 7,
+      "requests": 877,
+      "fields": 1200,
+      "mean_extra_ms": 365.4166666666667
+    }
+  },
+  "mode": "SIMULATED SCORES ONLY. No speech or real ASR evidence."
+}

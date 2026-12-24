@@ -1,0 +1,270 @@
+{
+  "mode": "SYNTHETIC NON-SPEECH 6-FOLD DRY RUN (pipeline check only)",
+  "folds": [
+    {
+      "fold": 0,
+      "roles": {
+        "asr": [
+          "george",
+          "jackson"
+        ],
+        "policy": [
+          "lucas",
+          "nicolas"
+        ],
+        "dev": [
+          "theo"
+        ],
+        "test": [
+          "yweweler"
+        ]
+      },
+      "test_speaker": "yweweler",
+      "before": 0.0,
+      "all_three_original": 0.0,
+      "oracle_optional": 0.0,
+      "forced": {
+        "random": 0.0,
+        "largest_loss": 0.0,
+        "least_confident": 0.0,
+        "loss_x_uncertainty": 0.0,
+        "uncertain_damaged": 0.0,
+        "learned": 0.0
+      },
+      "optional": {
+        "random": 0.0,
+        "largest_loss": 0.0,
+        "least_confident": 0.0,
+        "loss_x_uncertainty": 0.0,
+        "uncertain_damaged": 0.0,
+        "learned": 0.0
+      },
+      "learned_fixed": 0,
+      "learned_broken": 0,
+      "optional_replay_rate": 0.0
+    },
+    {
+      "fold": 1,
+      "roles": {
+        "asr": [
+          "jackson",
+          "lucas"
+        ],
+        "policy": [
+          "nicolas",
+          "theo"
+        ],
+        "dev": [
+          "yweweler"
+        ],
+        "test": [
+          "george"
+        ]
+      },
+      "test_speaker": "george",
+      "before": 0.225,
+      "all_three_original": 0.1917,
+      "oracle_optional": 0.2583,
+      "forced": {
+        "random": 0.2083,
+        "largest_loss": 0.2,
+        "least_confident": 0.2167,
+        "loss_x_uncertainty": 0.2,
+        "uncertain_damaged": 0.2167,
+        "learned": 0.225
+      },
+      "optional": {
+        "random": 0.225,
+        "largest_loss": 0.225,
+        "least_confident": 0.2333,
+        "loss_x_uncertainty": 0.225,
+        "uncertain_damaged": 0.2333,
+        "learned": 0.2333
+      },
+      "learned_fixed": 1,
+      "learned_broken": 1,
+      "optional_replay_rate": 0.05
+    },
+    {
+      "fold": 2,
+      "roles": {
+        "asr": [
+          "lucas",
+          "nicolas"
+        ],
+        "policy": [
+          "theo",
+          "yweweler"
+        ],
+        "dev": [
+          "george"
+        ],
+        "test": [
+          "jackson"
+        ]
+      },
+      "test_speaker": "jackson",
+      "before": 0.2417,
+      "all_three_original": 0.25,
+      "oracle_optional": 0.275,
+      "forced": {
+        "random": 0.2417,
+        "largest_loss": 0.2333,
+        "least_confident": 0.2583,
+        "loss_x_uncertainty": 0.2333,
+        "uncertain_damaged": 0.2583,
+        "learned": 0.2667
+      },
+      "optional": {
+        "random": 0.2417,
+        "largest_loss": 0.2417,
+        "least_confident": 0.2417,
+        "loss_x_uncertainty": 0.2417,
+        "uncertain_damaged": 0.2417,
+        "learned": 0.2417
+      },
+      "learned_fixed": 3,
+      "learned_broken": 0,
+      "optional_replay_rate": 0.0
+    },
+    {
+      "fold": 3,
+      "roles": {
+        "asr": [
+          "nicolas",
+          "theo"
+        ],
+        "policy": [
+          "yweweler",
+          "george"
+        ],
+        "dev": [
+          "jackson"
+        ],
+        "test": [
+          "lucas"
+        ]
+      },
+      "test_speaker": "lucas",
+      "before": 0.1917,
+      "all_three_original": 0.1833,
+      "oracle_optional": 0.2,
+      "forced": {
+        "random": 0.2,
+        "largest_loss": 0.1917,
+        "least_confident": 0.1917,
+        "loss_x_uncertainty": 0.1917,
+        "uncertain_damaged": 0.1917,
+        "learned": 0.1917
+      },
+      "optional": {
+        "random": 0.1917,
+        "largest_loss": 0.1917,
+        "least_confident": 0.1917,
+        "loss_x_uncertainty": 0.1917,
+        "uncertain_damaged": 0.1917,
+        "learned": 0.1917
+      },
+      "learned_fixed": 0,
+      "learned_broken": 0,
+      "optional_replay_rate": 0.0
+    },
+    {
+      "fold": 4,
+      "roles": {
+        "asr": [
+          "theo",
+          "yweweler"
+        ],
+        "policy": [
+          "george",
+          "jackson"
+        ],
+        "dev": [
+          "lucas"
+        ],
+        "test": [
+          "nicolas"
+        ]
+      },
+      "test_speaker": "nicolas",
+      "before": 0.3667,
+      "all_three_original": 0.5,
+      "oracle_optional": 0.4833,
+      "forced": {
+        "random": 0.3917,
+        "largest_loss": 0.4417,
+        "least_confident": 0.4333,
+        "loss_x_uncertainty": 0.4333,
+        "uncertain_damaged": 0.4417,
+        "learned": 0.45
+      },
+      "optional": {
+        "random": 0.375,
+        "largest_loss": 0.3667,
+        "least_confident": 0.3667,
+        "loss_x_uncertainty": 0.3667,
+        "uncertain_damaged": 0.3667,
+        "learned": 0.3667
+      },
+      "learned_fixed": 11,
+      "learned_broken": 1,
+      "optional_replay_rate": 0.0
+    },
+    {
+      "fold": 5,
+      "roles": {
+        "asr": [
+          "yweweler",
+          "george"
+        ],
+        "policy": [
+          "jackson",
+          "lucas"
+        ],
+        "dev": [
+          "nicolas"
+        ],
+        "test": [
+          "theo"
+        ]
+      },
+      "test_speaker": "theo",
+      "before": 0.15,
+      "all_three_original": 0.1167,
+      "oracle_optional": 0.175,
+      "forced": {
+        "random": 0.1333,
+        "largest_loss": 0.125,
+        "least_confident": 0.1417,
+        "loss_x_uncertainty": 0.1167,
+        "uncertain_damaged": 0.1333,
+        "learned": 0.15
+      },
+      "optional": {
+        "random": 0.15,
+        "largest_loss": 0.15,
+        "least_confident": 0.1583,
+        "loss_x_uncertainty": 0.15,
+        "uncertain_damaged": 0.1583,
+        "learned": 0.15
+      },
+      "learned_fixed": 1,
+      "learned_broken": 1,
+      "optional_replay_rate": 0.0
+    }
+  ],
+  "unweighted_speaker_means": {
+    "before": 0.1958,
+    "oracle_optional": 0.2319,
+    "all_three_original": 0.2069,
+    "random": 0.1958,
+    "largest_loss": 0.1986,
+    "least_confident": 0.2069,
+    "loss_x_uncertainty": 0.1958,
+    "uncertain_damaged": 0.2069,
+    "learned": 0.2139
+  },
+  "note": "Repeated calls within each speaker reuse the same digit recordings and are repeated measurements, NEVER independent human speakers.",
+  "evidence_level": "SYNTHETIC_NON_SPEECH_DRY_RUN"
+}

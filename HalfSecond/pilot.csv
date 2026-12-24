@@ -1,0 +1,3 @@
+id,file,boxes,gate,loss_ms
+sample-1,example.wav,15,60,450-610|2050-2210
+sample-1-clean,example.wav,15,60,

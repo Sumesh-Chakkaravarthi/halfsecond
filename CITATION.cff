@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "HalfSecond: Query-Conditioned 500 ms Source-Audio Recovery"
+message: "If you use this benchmark, evaluation protocol, or 3D acoustic lab, please cite it using the metadata below."
+type: software
+authors:
+  - given-names: "Sumesh Chakkaravarthi"
+    family-names: "Purushothaman"
+license: MIT
+date-released: "2026-12-24"
+keywords:
+  - speech-recognition
+  - selective-prediction
+  - packet-loss-recovery
+  - pytorch
+  - webgl2
+  - audio-ml
+  - reproducibility
+abstract: >-
+  HalfSecond investigates whether a compact query-conditioned neural selector
+  can predict the signed change (+1 repair, 0 unchanged, -1 regression) in exact
+  structured field accuracy for candidate 500 ms source-audio recovery windows,
+  and abstain when another listen would degrade accuracy. Includes the starter
+  benchmark, pre-registered evaluation protocol, PyTorch temporal Transformer,
+  reproducible scripts, and a zero-build 3D WebGL2 studio.

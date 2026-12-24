@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HalfSecond | Replay lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f3;color:#162b37;margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:930px;margin:auto;padding:36px 20px 54px}header,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #a1bbba;padding-bottom:14px}small,.label{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px}
+.tag{padding:7px 11px;background:#ffdfaa;color:#663e04;border-radius:6px;font-size:13px;font-weight:650}
+h1{font-size:clamp(28px,4.6vw,43px);letter-spacing:-1.7px;line-height:1.08;margin:26px 0 10px}p{margin:7px 0 18px;max-width:760px}
+button,select{color:inherit;background:white;border:1px solid #b2c9c6;padding:10px 14px;border-radius:8px;cursor:pointer;font:inherit}
+button:hover,button:focus-visible{border-color:#008573}button[aria-pressed=true],.action{background:#006657;border-color:#006657;color:white}
+.card{background:white;padding:22px;border:1px solid #d7e2df;border-radius:16px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.choice{border:2px solid #e2ebe7;text-align:left;min-width:0}
+.digit{font:600 37px/1.5 ui-monospace,monospace;display:block}
+.bar{background:#cbdad7;border-radius:4px;height:7px;overflow:hidden;display:block;margin:8px 0}
+.bar i{background:#d68420;display:block;height:100%}
+.foot{font-size:13px;color:#465969}.choice span{display:block}.result{background:#122e3d;color:white;padding:18px;border-radius:10px;margin-top:15px}
+.result strong{color:#8ef4cf} .result b{font:600 23px ui-monospace,monospace}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 3px;border-bottom:1px solid #e4ebe9}
+td:first-child,th:first-child{text-align:left}th{font-size:13px}tr:last-child{color:#006657;font-weight:700}
+h2{margin:0 0 6px;font-size:21px}
+@media(max-width:620px){body{font-size:14px}main{padding:18px 11px}.card{padding:12px}.grid{gap:5px}button,select{padding:8px}.choice{padding:7px 5px;font-size:12px}.label,small{font-size:10px}td{font-size:12px}.digit{font-size:28px}}
+</style></head>
+<body><main>
+<header><strong>HalfSecond &nbsp;/&nbsp; Replay lab</strong><div class="tag">MODE_LABEL</div></header>
+<h1>Which digit would you listen to again?</h1>
+<p>Each call carries two codes. You get one 500 ms window per question. Pick a digit to replace its prediction with the recognizer’s reading of the original segment, or keep the first answer.</p>
+<div class="flex"><div><button id="prev" aria-label="Previous call">←</button> <span id="index"></span> <button id="next" aria-label="Next call">→</button></div>
+<select id="filter" aria-label="Filter cases"><option value="all">All calls</option><option value="differ">Model and rule disagree</option><option value="fail">Model missed a repair</option><option value="harm">Model broke a correct code</option><option value="dual">Both codes can be fixed</option></select></div>
+<section class="card"><div class="flex"><div><button id="a">Order code</button> <button id="b">Gate code</button></div><span class="label" id="times"></span></div>
+<div id="choices" class="grid"></div>
+<div class="flex"><button id="skip">Keep first answer</button><button class="action" id="model">Try model choice</button></div>
+<div class="result" aria-live="polite" id="result"></div></section>
+<p class="foot">The bars show the fraction missing in each segment. Gain is the model’s estimated change in the chance of getting the entire requested code right. The order of the fields and digit boundaries are given in this toy task. All choices reuse the same starting case.</p>
+<section class="card"><h2>Equal replay budget</h2><p class="foot" id="caption"></p>
+<table><thead><tr><th>Policy</th><th>Exact match</th><th>Fixed</th><th>Broken</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="foot" style="margin:14px 0 0">Fixed and broken count changes relative to the first answer. The optional policy can skip a replay. See metrics.json for those results.</p>
+</section></main>
+<script>
+const d=CASE_DATA, m=METRICS_DATA, $=id=>document.getElementById(id);
+const count=d.received.length/2, calls=Array.from({length:count},(_,i)=>i);
+let pool=calls, idx=0, field=0, selected=null;
+const format=x=>(100*x).toFixed(1)+'%';
+const labels=['Random','Largest loss','Least confident','Loss × uncertainty','Uncertain damaged digit','Learned selector'];
+$('caption').textContent='One mandatory 500 ms request for each of '+(count*2)+' questions across '+count+' calls. These questions come in pairs.';
+$('rows').innerHTML=Object.values(m).map((v,i)=>'<tr><td>'+labels[i]+'</td><td>'+format(v.exact_match)+'</td><td>'+v.fixed+'</td><td>'+v.broken+'</td></tr>').join('');
+function match(r,f){const v=d.delta[r],j=d.forced_learned[r];return f==='differ'?j!==d.forced_loss_x_uncertainty[r]:f==='fail'?v[j]<1&&v.includes(1):f==='harm'?v[j]===-1:true}
+function reset(){selected=null;render()}
+function move(step){idx=(idx+step+pool.length)%pool.length;const f=$('filter').value;field=match(2*pool[idx],f)?0:1;reset()}
+$('filter').onchange=()=>{let f=$('filter').value;pool=calls.filter(i=>f==='dual'?(d.delta[2*i].includes(1)&&d.delta[2*i+1].includes(1)):(match(2*i,f)||match(2*i+1,f)));if(!pool.length){$('filter').value='all';pool=calls;window.alert('No matching calls in this run. Showing all calls.')}idx=0;move(0)};
+$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
+$('a').onclick=()=>{field=0;reset()};$('b').onclick=()=>{field=1;reset()};
+$('skip').onclick=()=>{selected=-1;render()};$('model').onclick=()=>{selected=d.forced_learned[pool[idx]*2+field];render()};
+function render(){
+let i=pool[idx],r=2*i+field,guess=d.received[r].slice(),truth=d.reference[r].join(''),best=d.forced_learned[r];
+$('index').textContent='Call '+(i+1)+' · '+(idx+1)+' / '+pool.length;
+$('a').setAttribute('aria-pressed',field===0);$('b').setAttribute('aria-pressed',field===1);
+$('times').textContent=field===0?'0.0 – 1.5 seconds':'1.5 – 3.0 seconds';
+$('choices').innerHTML='';
+guess.forEach((x,j)=>{let b=document.createElement('button'),t=1.5*field+.5*j;
+b.className='choice';b.setAttribute('aria-pressed',selected===j);b.innerHTML='<small>'+t.toFixed(1)+' – '+(t+.5).toFixed(1)+' s</small><span class="digit">'+x+'</span><span>'+format(d.lost[r][j])+' lost</span><span class="bar"><i style="width:'+format(d.lost[r][j])+'"></i></span><span>Gain '+(d.predicted_gain[r][j]*100).toFixed(1)+' pp</span>';
+b.onclick=()=>{selected=j;render()};$('choices').appendChild(b)});
+let first=guess.join('');if(selected!==null&&selected>=0)guess[selected]=d.sender_prediction[r][selected];
+let result=guess.join('');let detail='Select a digit to check your choice against the hidden answer.';
+if(selected!==null){
+const verdict=result===truth?(first===truth?'Still correct':'Fixed'):(first===truth?'Broke a correct answer':'Still wrong');
+detail='<b>'+first+' → '+result+'</b> &nbsp; <strong>'+verdict+'</strong> &nbsp; Target '+truth+'<br>Mandatory model choice · digit '+(best+1)+' &nbsp; / &nbsp; Loss × uncertainty · digit '+(d.forced_loss_x_uncertainty[r]+1)+'<br>Optional model choice · '+(d.optional_learned[r]===-1?'skip':'digit '+(d.optional_learned[r]+1));}
+$('result').innerHTML=detail}
+render();
+</script></body></html>

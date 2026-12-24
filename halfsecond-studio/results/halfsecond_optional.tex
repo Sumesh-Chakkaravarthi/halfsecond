@@ -1,0 +1,23 @@
+% HalfSecond Studio — Auto-generated LaTeX Table
+% Provenance: SIMULATED SCORES ONLY. No speech or real ASR evidence.
+\begin{table}[t]
+\centering
+\caption{HalfSecond Optional Skip-Enabled evaluation (seed 42, 1200 fields; SIMULATED).}
+\label{tab:halfsecond-results}
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & Exact Match (\%) & 95\% Wilson CI & Fixed & Broken & Extra ms \\
+\midrule
+Random window & 47.83 & [45.0, 50.7] & +119 & $-$4 & 500.0 \\
+Largest loss & 64.83 & [62.1, 67.5] & +325 & $-$6 & 414.2 \\
+Least confident & 57.83 & [55.0, 60.6] & +244 & $-$9 & 499.6 \\
+Loss $\times$ uncertainty & 65.00 & [62.3, 67.7] & +329 & $-$8 & 426.7 \\
+Uncertain damaged digit & 62.00 & [59.2, 64.7] & +295 & $-$10 & 428.8 \\
+\textbf{Learned selector} & 65.83 & [63.1, 68.5] & +338 & $-$7 & 365.4 \\
+\midrule
+No replay & 38.25 & — & 0 & 0 & 0.0 \\
+Oracle (with skip) & 69.00 & — & — & — & — \\
+Full original (3 windows) & 75.75 & — & — & — & 1500.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

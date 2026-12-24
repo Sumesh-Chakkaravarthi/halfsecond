@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HalfSecond Studio · Applied ML 3D Acoustic Research Lab</title>
+  <meta
+    name="description"
+    content="Interactive 3D WebGL2 interface for HalfSecond: query-conditioned 500 ms source-audio recovery research lab, PyTorch temporal Transformer inspector, paired speaker bootstrap workbench, and live push-to-talk dispatch client."
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Preloader overlay faded out once WebGL2 context & initial data hydrate -->
+  <div id="preloader" class="preloader" aria-label="Loading HalfSecond Studio">
+    <div class="preloader-inner">
+      <div class="preloader-ring"></div>
+      <div class="preloader-brand">HALFSECOND<span>STUDIO</span></div>
+      <p id="preloader-status" class="mono muted">Initializing WebGL2 acoustic engine &amp; shaders…</p>
+    </div>
+  </div>
+
+  <!-- Full-bleed GPU-accelerated 3D WebGL2 viewport -->
+  <canvas id="gl-canvas" aria-label="Interactive 3D acoustic telemetry viewport"></canvas>
+
+  <!-- Subtle pointer-events-none scanline / radial vignette frame -->
+  <div class="viewport-vignette" aria-hidden="true"></div>
+
+  <!-- Persistent Glassmorphic Top Navigation Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button id="brand-btn" class="brand-mark" type="button" title="Return to Hero Briefing (1)">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">HalfSecond <em>Studio</em></span>
+      </button>
+      <span id="evidence-pill" class="evidence-pill evidence-sim" title="All bundled starter metrics are simulated scores only.">
+        <span class="pill-pulse" aria-hidden="true"></span>
+        <span id="evidence-pill-text">SIMULATED SCORES ONLY</span>
+      </span>
+    </div>
+
+    <nav class="primary-nav" aria-label="Studio sections">
+      <button class="nav-tab active" data-view="hero" type="button"><span class="nav-idx">01</span><span class="nav-full">Overview</span><span class="nav-short">Home</span></button>
+      <button class="nav-tab" data-view="replay" type="button"><span class="nav-idx">02</span><span class="nav-full">Replay Lab</span><span class="nav-short">Replay</span></button>
+      <button class="nav-tab" data-view="architecture" type="button"><span class="nav-idx">03</span><span class="nav-full">Transformer</span><span class="nav-short">Model</span></button>
+      <button class="nav-tab" data-view="evaluation" type="button"><span class="nav-idx">04</span><span class="nav-full">Evaluation</span><span class="nav-short">Eval</span></button>
+      <button class="nav-tab" data-view="dispatch" type="button"><span class="nav-idx">05</span><span class="nav-full">Dispatch Demo</span><span class="nav-short">Demo</span></button>
+      <button class="nav-tab" data-view="roadmap" type="button"><span class="nav-idx">06</span><span class="nav-full">Roadmap</span><span class="nav-short">Plan</span></button>
+      <button class="nav-tab" data-view="research" type="button"><span class="nav-idx">07</span><span class="nav-full">Research</span><span class="nav-short">Refs</span></button>
+      <button class="nav-tab" data-view="codec" type="button"><span class="nav-idx">08</span><span class="nav-full">Codec Lab</span><span class="nav-short">Codec</span></button>
+    </nav>
+
+    <div class="topbar-right">
+      <span id="conn-badge" class="conn-badge mono" title="Backend connection state">CHECKING…</span>
+      <button id="btn-cmdk" class="icon-btn" type="button" title="Command Palette (Cmd+K / /)" aria-label="Open command palette">
+        <span>⌘K</span>
+      </button>
+      <button id="btn-audio-toggle" class="icon-btn" type="button" title="Toggle Web Audio (M)" aria-label="Toggle audio" aria-pressed="true">
+        <span id="audio-icon">♪</span>
+      </button>
+      <button id="btn-orbit-toggle" class="icon-btn active" type="button" title="Toggle Auto-Orbit" aria-label="Toggle camera auto orbit" aria-pressed="true">
+        <span>↻</span>
+      </button>
+      <button id="btn-zen-toggle" class="icon-btn" type="button" title="Inspect Full 3D Canvas (F)" aria-label="Toggle HUD overlay" aria-pressed="false">
+        <span>3D</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Floating HUD Shell (switches view content cleanly over persistent 3D canvas) -->
+  <main id="hud-shell" class="hud-shell" role="main">
+    <section id="view-hero" class="view-panel active" data-view="hero" aria-label="Overview and business problem"></section>
+    <section id="view-replay" class="view-panel" data-view="replay" aria-label="Interactive 3D Replay Lab"></section>
+    <section id="view-architecture" class="view-panel" data-view="architecture" aria-label="PyTorch Temporal Transformer Lab"></section>
+    <section id="view-evaluation" class="view-panel" data-view="evaluation" aria-label="Statistical Evaluation and Bootstrap Arena"></section>
+    <section id="view-dispatch" class="view-panel" data-view="dispatch" aria-label="Push-to-Talk Dispatch Client Demo"></section>
+    <section id="view-roadmap" class="view-panel" data-view="roadmap" aria-label="Eight-Week Build Roadmap and Compute Lab"></section>
+    <section id="view-research" class="view-panel" data-view="research" aria-label="Prior Art, Hiring Playbooks, and Launch Video"></section>
+    <section id="view-codec" class="view-panel" data-view="codec" aria-label="Codec PLC, FSDD Rotation, Whisper Transfer, and Bilingual Lab"></section>
+  </main>
+
+  <!-- Bottom Persistent Telemetry Dock -->
+  <footer class="telemetry-bar" role="contentinfo">
+    <div class="tele-left">
+      <span class="mono tele-item"><strong id="tele-scene">SCENE 01</strong> · <span id="tele-scene-name">Hero Acoustic Stage</span></span>
+      <span class="tele-sep">|</span>
+      <span class="mono tele-item">FPS <strong id="tele-fps">60</strong></span>
+      <span class="tele-sep">|</span>
+      <span class="mono tele-item">CALLS <strong id="tele-calls">600</strong> × 2 Q</span>
+      <span class="tele-sep">|</span>
+      <span class="mono tele-item">SEED <strong id="tele-seed">42</strong></span>
+    </div>
+    <div class="tele-center mono muted">
+      Drag to orbit · Shift+Drag to pan · Pinch / Ctrl+Wheel zoom · Click glowing 3D targets
+    </div>
+    <div class="tele-right">
+      <button id="btn-reset-cam" class="chip-btn" type="button" title="Reset 3D Camera (R)">Reset Cam</button>
+      <button id="btn-bloom-toggle" class="chip-btn active" type="button" title="Toggle HDR Bloom Post-Processing">Bloom ON</button>
+      <button id="btn-tour" class="chip-btn accent" type="button" title="Start guided 45s story tour">Tour</button>
+    </div>
+  </footer>
+
+  <!-- Exit Zen Mode Floating Pill -->
+  <button id="zen-restore-btn" class="zen-restore-btn" type="button" hidden>
+    Show Studio Controls <kbd>F</kbd>
+  </button>
+
+  <!-- Command Palette / Quick Jump Modal -->
+  <div id="cmdk-backdrop" class="modal-backdrop" hidden>
+    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmdk-input-wrap">
+        <span class="mono accent">&gt;</span>
+        <input id="cmdk-input" type="text" placeholder="Jump to scene, filter harm cases, run bootstrap, toggle query…" autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmdk-results" class="cmdk-results" role="listbox"></div>
+      <div class="cmdk-footer mono muted">
+        <span>↑↓ Navigate</span>
+        <span>↵ Execute</span>
+        <span>1–8 Scenes</span>
+        <span>F Zen 3D</span>
+        <span>R Reset Cam</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Zero-build native ES Module entry point -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

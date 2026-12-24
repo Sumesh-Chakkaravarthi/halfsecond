@@ -1,0 +1,46 @@
+{
+  "starter_snapshot_loaded": true,
+  "evidence_level": "SIMULATED",
+  "seed": 42,
+  "total_calls": 600,
+  "total_fields": 1200,
+  "headline": {
+    "before": 0.3825,
+    "learned_forced": 0.6566666666666666,
+    "loss_x_unc_forced": 0.6508333333333334,
+    "learned_optional": 0.6583333333333333,
+    "oracle_optional": 0.69,
+    "all_three_original": 0.7575
+  },
+  "bootstrap_2000": {
+    "mean_diff_pp": 0.583,
+    "ci_low_pp": 0.165,
+    "ci_high_pp": 1.0,
+    "p_value_two_sided": 0.0938,
+    "crosses_zero": false,
+    "harm_diff_per_1000": 0.83,
+    "claim_verdict": "POSITIVE BUT BELOW 2.0 PP TARGET \u2014 treat simple baseline seriously"
+  },
+  "ten_seed_summary": {
+    "means": {
+      "random": 0.47017,
+      "largest_loss": 0.62933,
+      "least_confident": 0.56275,
+      "loss_x_uncertainty": 0.62842,
+      "uncertain_damaged": 0.603,
+      "learned": 0.6365
+    },
+    "stds": {
+      "random": 0.02045,
+      "largest_loss": 0.01238,
+      "least_confident": 0.01583,
+      "loss_x_uncertainty": 0.01399,
+      "uncertain_damaged": 0.01523,
+      "learned": 0.01239
+    },
+    "positive_vs_loss_x_unc": 10
+  },
+  "taxonomy_headline": "9 harmful regressions (7.5/1k Q) and 31 missed repairs (25.8/1k Q). Wasted neutral replays on already-correct codes: 450.",
+  "strata_count": 4,
+  "crossover_kbps": 21.33
+}

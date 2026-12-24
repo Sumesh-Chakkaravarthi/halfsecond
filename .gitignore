@@ -1,0 +1,51 @@
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python environments & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Runtime SQLite caches, logs & secrets
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+.env
+.env.*
+
+# External datasets, raw participant audio & identity keys (NEVER commit!)
+data/fsdd/
+data/raw_audio/
+**/raw_audio/
+**/speaker_keys*
+**/*.key
+**/*.pem
+halfsecond-studio/data/runs/*
+!halfsecond-studio/data/runs/.gitkeep
+
+# Model weights & checkpoints
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+
+# Duplicate local archive (source already unpacked under HalfSecond/)
+HalfSecond_Starter.zip
+HalfSecond_Lab.html

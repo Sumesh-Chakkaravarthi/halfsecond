@@ -1,0 +1,12 @@
+.git/
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+*.sqlite3
+HalfSecond_Starter.zip
+HalfSecond_Lab.html
+data/fsdd/
+data/raw_audio/
+checkpoints/
+docs/images/

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HalfSecond Studio — Audit Dossier (Seed 42)</title>
+<style>
+body{margin:0;padding:34px 22px;background:#08161f;color:#eef4f5;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:980px;margin:auto}
+.banner{background:#3b2708;border:1px solid #f59e0b;color:#fde68a;padding:12px 16px;border-radius:10px;font-family:ui-monospace,monospace;font-size:12px;margin:16px 0}
+h1{margin:0;font-size:32px;letter-spacing:-0.03em}h2{margin:26px 0 8px;font-size:18px;color:#8ef4cf}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:#0c202c;border:1px solid #1d3d4e;border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid #193545;text-align:right;font-size:12.5px}
+th:first-child,td:first-child{text-align:left}th{background:#102a38;color:#9cc0ca;font-size:11px;text-transform:uppercase;letter-spacing:0.06em}
+tr.hi td{background:rgba(142,244,207,0.1);color:#8ef4cf;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.kpi{background:#0c202c;border:1px solid #1f4456;border-radius:10px;padding:12px}
+.kpi span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:#8fb0bb}
+.kpi strong{font:700 22px ui-monospace,monospace;color:#8ef4cf}
+.foot{margin-top:26px;font-size:12px;color:#7fa0ab;border-top:1px solid #1e3d4c;padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>HalfSecond Studio · Audit Dossier</h1>
+  <p style="color:#9cc0ca;margin:6px 0 0">Seed 42 · 600 paired calls (1200 questions) · Cost λ = 0.025</p>
+  <div class="banner">EVIDENCE BOUNDARY: SIMULATED SCORES ONLY. No speech or real ASR evidence. Do NOT cite simulated metrics on a résumé as real-speech results.</div>
+
+  <div class="grid">
+    <div class="kpi"><span>No Replay</span><strong>38.25%</strong></div>
+    <div class="kpi"><span>Learned (1×500ms)</span><strong>65.67%</strong></div>
+    <div class="kpi"><span>Optional (skip)</span><strong>65.83%</strong></div>
+    <div class="kpi"><span>Oracle Ceiling</span><strong>69.00%</strong></div>
+  </div>
+
+  <h2>1. Mandatory Single-Window Comparison (Equal Budget)</h2>
+  <table>
+    <thead><tr><th>Policy</th><th>Exact Match (Wilson 95% CI)</th><th>Fixed</th><th>Broken</th><th>Rate</th><th>Extra ms</th></tr></thead>
+    <tbody><tr><td>Random window</td><td>47.83% [45.0, 50.7]</td><td>+119</td><td>−4</td><td>100.0%</td><td>500.0 ms</td></tr>
+<tr><td>Largest loss</td><td>64.83% [62.1, 67.5]</td><td>+325</td><td>−6</td><td>100.0%</td><td>500.0 ms</td></tr>
+<tr><td>Least confident</td><td>57.83% [55.0, 60.6]</td><td>+244</td><td>−9</td><td>100.0%</td><td>500.0 ms</td></tr>
+<tr><td>Loss × uncertainty</td><td>65.08% [62.3, 67.7]</td><td>+330</td><td>−8</td><td>100.0%</td><td>500.0 ms</td></tr>
+<tr><td>Uncertain damaged digit</td><td>62.00% [59.2, 64.7]</td><td>+295</td><td>−10</td><td>100.0%</td><td>500.0 ms</td></tr>
+<tr class="hi"><td>Learned selector</td><td>65.67% [62.9, 68.3]</td><td>+338</td><td>−9</td><td>100.0%</td><td>500.0 ms</td></tr></tbody>
+  </table>
+
+  <h2>2. Optional Skip-Enabled Comparison</h2>
+  <table>
+    <thead><tr><th>Policy</th><th>Exact Match (Wilson 95% CI)</th><th>Fixed</th><th>Broken</th><th>Rate</th><th>Extra ms</th></tr></thead>
+    <tbody><tr><td>Random window</td><td>47.83% [45.0, 50.7]</td><td>+119</td><td>−4</td><td>100.0%</td><td>500.0 ms</td></tr>
+<tr><td>Largest loss</td><td>64.83% [62.1, 67.5]</td><td>+325</td><td>−6</td><td>82.8%</td><td>414.2 ms</td></tr>
+<tr><td>Least confident</td><td>57.83% [55.0, 60.6]</td><td>+244</td><td>−9</td><td>99.9%</td><td>499.6 ms</td></tr>
+<tr><td>Loss × uncertainty</td><td>65.00% [62.3, 67.7]</td><td>+329</td><td>−8</td><td>85.3%</td><td>426.7 ms</td></tr>
+<tr><td>Uncertain damaged digit</td><td>62.00% [59.2, 64.7]</td><td>+295</td><td>−10</td><td>85.8%</td><td>428.8 ms</td></tr>
+<tr class="hi"><td>Learned selector</td><td>65.83% [63.1, 68.5]</td><td>+338</td><td>−7</td><td>73.1%</td><td>365.4 ms</td></tr></tbody>
+  </table>
+
+  <h2>3. Root-Cause Error Taxonomy (Learned, Mandatory)</h2>
+  <p style="color:#c4d7db">9 harmful regressions (7.5/1k Q) and 31 missed repairs (25.8/1k Q). Wasted neutral replays on already-correct codes: 450.</p>
+  <table>
+    <thead><tr><th>Bucket</th><th>Count</th><th>Share</th><th>Sample Call IDs</th><th>Mitigation</th></tr></thead>
+    <tbody><tr><td>Exact Repair (+1)</td><td>338</td><td>28.17%</td><td>[6, 7, 9, 10, 11, 14]</td><td>Preserve recall while checking calibration on dev split.</td></tr>
+<tr><td>Model Broke Correct Code (−1)</td><td>9</td><td>0.75%</td><td>[19, 64, 183, 446, 517, 537]</td><td>Raise optional skip threshold τ, weight −1 harm more heavily in loss, or abstain when P(harm) spikes.</td></tr>
+<tr><td>Missed Available Repair</td><td>31</td><td>2.58%</td><td>[45, 72, 97, 112, 126, 135]</td><td>Inspect contextual neighbor features and compare against loss × uncertainty on those call IDs.</td></tr>
+<tr><td>Irreparable (Multiple Wrong Digits)</td><td>225</td><td>18.75%</td><td>[1, 2, 3, 5, 7, 9]</td><td>Detect low post-repair confidence and escalate directly to targeted speaker confirmation.</td></tr>
+<tr><td>Irreparable (Original Also Wrong)</td><td>147</td><td>12.25%</td><td>[8, 13, 15, 21, 22, 24]</td><td>Do not blame the selector. Audit speaker clarity or benchmark a stronger frozen recognizer.</td></tr>
+<tr><td>Unnecessary Neutral Replay (0)</td><td>450</td><td>37.50%</td><td>[0, 1, 2, 3, 4, 5]</td><td>Tune optional skip threshold τ to drop low-utility requests and save bandwidth/wall time.</td></tr>
+<tr><td>Still Wrong After Safe Window (0)</td><td>0</td><td>0.00%</td><td>[]</td><td>Check whether another slot was repairable or whether targeted confirmation is faster.</td></tr></tbody>
+  </table>
+
+  <h2>4. Stratified Performance (Loss Severity &amp; Field Position)</h2>
+  <table>
+    <thead><tr><th>Stratum</th><th>Fields</th><th>No Replay</th><th>Learned</th><th>Loss×Unc</th><th>Oracle</th></tr></thead>
+    <tbody><tr><td>Clean (0% missing)</td><td>171</td><td>77.2%</td><td>77.2%</td><td>77.2%</td><td>77.2%</td></tr>
+<tr><td>Light (1–35% max slot)</td><td>219</td><td>66.7%</td><td>79.5%</td><td>79.0%</td><td>81.7%</td></tr>
+<tr><td>Moderate (35–65% max slot)</td><td>382</td><td>35.3%</td><td>66.0%</td><td>66.5%</td><td>70.4%</td></tr>
+<tr><td>Severe (&gt;65% max slot)</td><td>428</td><td>10.8%</td><td>53.7%</td><td>51.9%</td><td>57.9%</td></tr>
+<tr><td>Order code (0.0–1.5 s)</td><td>600</td><td>37.8%</td><td>64.8%</td><td>64.7%</td><td>68.8%</td></tr>
+<tr><td>Gate code (1.5–3.0 s)</td><td>600</td><td>38.7%</td><td>66.5%</td><td>65.5%</td><td>69.2%</td></tr></tbody>
+  </table>
+
+  <h2>5. Equal-Codec Transport Accounting (RFC 7587, 6 s Turn)</h2>
+  <p style="color:#fde68a">At 6.0 s turn length, raw 500 ms PCM16 costs 16,000 B — exceeding an entire compressed Opus turn whenever bitrate &lt; 21.3 kb/s. Equal-codec accounting at 16 kb/s gives 1,000 B payload (+1,560 B headers/control) vs 27,310 B for full Opus resend.</p>
+  <table>
+    <thead><tr><th>Profile</th><th>Initial Payload</th><th>Repair Payload</th><th>Repair Proto</th><th>Total Bytes</th></tr></thead>
+    <tbody><tr><td>Initial Opus stream (16 kb/s)</td><td>12,000</td><td>0</td><td>0</td><td><strong>27,000</strong></td></tr>
+<tr><td>Opus + HalfSecond (500 ms × 73% rate)</td><td>12,000</td><td>730</td><td>1,139</td><td><strong>28,869</strong></td></tr>
+<tr><td>Opus + In-band FEC (+20%)</td><td>14,400</td><td>0</td><td>0</td><td><strong>29,400</strong></td></tr>
+<tr><td>Opus + Full compressed resend (6.0 s)</td><td>12,000</td><td>12,000</td><td>15,310</td><td><strong>54,310</strong></td></tr>
+<tr><td>Raw PCM16 window (500 ms) — TRAP!</td><td>12,000</td><td>16,000</td><td>1,560</td><td><strong>44,560</strong></td></tr>
+<tr><td>Raw PCM16 full turn (6.0 s)</td><td>192,000</td><td>0</td><td>0</td><td><strong>207,000</strong></td></tr></tbody>
+  </table>
+
+  <div class="foot">
+    10-Seed summary (42–51): Over 10 simulated seeds, Learned selector beat Loss × uncertainty on 10/10 seeds (mean +0.81 pp) and led the strongest average rule by +0.72 pp. Keep simulated numbers off your résumé.<br />
+    Generated locally by HalfSecond Studio · Zero external dependencies.
+  </div>
+</main>
+</body>
+</html>

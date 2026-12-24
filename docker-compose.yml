@@ -1,0 +1,10 @@
+services:
+  halfsecond-studio:
+    build: .
+    image: halfsecond-studio:latest
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - HS_HOST=0.0.0.0
+      - HS_PORT=8000
+    restart: unless-stopped
