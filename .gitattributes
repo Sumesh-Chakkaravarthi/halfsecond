@@ -14,3 +14,6 @@
 *.npz binary
 *.wav binary
 *.zip binary
+*.mp4 binary
+*.srt text eol=lf
+*.vtt text eol=lf

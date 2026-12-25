@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.550 --> 00:00:02.513
+Welcome to HalfSecond Studio.
+
+2
+00:00:02.513 --> 00:00:05.559
+If a voice app can recover just 500 milliseconds
+of a broken sentence,
+
+3
+00:00:05.559 --> 00:00:09.281
+which part should it ask for — and when does
+another listen make things worse?
+
+4
+00:00:09.281 --> 00:00:12.462
+and when does another listen make things worse?
+
+5
+00:00:12.462 --> 00:00:16.794
+Note that all bundled starter metrics are simulated scores
+only.
+
+6
+00:00:17.344 --> 00:00:19.085
+Press 1 for Overview.
+
+7
+00:00:19.085 --> 00:00:24.309
+In 'Send fifteen boxes to gate sixty,' both numbers lose
+audio.
+
+8
+00:00:24.309 --> 00:00:30.444
+Ask How many boxes, and the 500-millisecond glass lens
+locks onto fifteen.
+
+9
+00:00:30.844 --> 00:00:32.146
+Click Which gate.
+
+10
+00:00:32.146 --> 00:00:39.192
+With the exact same damaged audio fixed, the optimal
+recovery window shifts across to sixty.
+
+11
+00:00:39.592 --> 00:00:41.801
+Press F for Zen 3D mode —
+
+12
+00:00:41.801 --> 00:00:48.516
+rendered in zero-build WebGL2 with GLSL shaders, HDR
+bloom, and GPU picking.
+
+13
+00:00:48.966 --> 00:00:53.362
+Press 2 for the Replay Lab with all 600 paired calls.
+
+14
+00:00:53.362 --> 00:00:56.431
+Filter by Model broke a correct code.
+
+15
+00:00:56.431 --> 00:00:59.749
+On Call 20, gate 401 was already right —
+
+16
+00:00:59.749 --> 00:01:05.306
+replaying slot one breaks it into 301, a minus-one harm
+regression.
+
+17
+00:01:05.706 --> 00:01:08.768
+Switch to Both codes can be fixed —
+
+18
+00:01:08.768 --> 00:01:14.630
+like Call 7, where recovering the damaged slot restores
+474 to 414.
+
+19
+00:01:14.980 --> 00:01:22.138
+Press D for the Error Taxonomy drawer: 338 repairs, 9
+harms, 31 missed
+
+20
+00:01:22.138 --> 00:01:27.864
+repairs, 372 irreparable cases, and 450 neutral replays.
+
+21
+00:01:28.314 --> 00:01:33.768
+Press 3 for the live PyTorch model cutaway: frozen
+Wav2Vec2 features plus loss
+
+22
+00:01:33.768 --> 00:01:39.782
+flags enter a 2-layer, 4-head Temporal Transformer
+conditioned on the query embedding.
+
+23
+00:01:40.162 --> 00:01:45.403
+Toggle gate and click Probe Sweep to score 30 windows by
+P(repair) minus
+
+24
+00:01:45.403 --> 00:01:48.678
+P(harm), passing the bit-identity leak guard.
+
+25
+00:01:49.128 --> 00:01:52.304
+Press 4 for the Evaluation Arena.
+
+26
+00:01:52.304 --> 00:01:59.330
+Under seed 42, no replay gets 38.3 percent, learned
+reaches 65.7, and the
+
+27
+00:01:59.330 --> 00:02:01.544
+Oracle ceiling is 69.0.
+
+28
+00:02:01.544 --> 00:02:06.260
+Run Bootstrap for 2,000 paired speaker resamples.
+
+29
+00:02:06.640 --> 00:02:12.727
+Optional skip drops mean replay to 365 milliseconds and
+cuts harms to 7.
+
+30
+00:02:12.727 --> 00:02:18.138
+Over 10 seeds, the lead over the best rule is just 0.72
+points —
+
+31
+00:02:18.138 --> 00:02:20.844
+so toy numbers stay off resumes.
+
+32
+00:02:21.294 --> 00:02:23.482
+Press 5 for Dispatch Demo.
+
+33
+00:02:23.482 --> 00:02:27.688
+Click Send Demo Turn, then Request 500 ms Window —
+
+34
+00:02:27.688 --> 00:02:33.746
+splicing the local buffer repairs 50 back to 15 under a
+one-request cap.
+
+35
+00:02:34.126 --> 00:02:39.542
+Inject Late arrival to trigger confirmation fallback.
+
+36
+00:02:39.542 --> 00:02:47.103
+On the right, note the RFC 7587 trap: raw 500 ms PCM16
+costs 16,000 bytes,
+
+37
+00:02:47.103 --> 00:02:51.906
+exceeding an entire 6-second Opus 16 kb/s turn.
+
+38
+00:02:52.356 --> 00:02:59.763
+Press 6 for the 8-week helix: verify the Week 1 Early-Exit
+Gate, estimate
+
+39
+00:02:59.763 --> 00:03:07.880
+136,800 decodes at 7.6 serial hours, and SHA-256 hash the
+24/6/10 speaker split.
+
+40
+00:03:08.300 --> 00:03:14.097
+Press 7 to explore the 17-node citation constellation,
+prior-art deltas, five
+
+41
+00:03:14.097 --> 00:03:17.560
+hiring playbooks, and evidence-safe templates.
+
+42
+00:03:17.980 --> 00:03:23.852
+Press 8 for Codec Lab: simulate Markov burst loss, inspect
+a local-only WAV
+
+43
+00:03:23.852 --> 00:03:28.080
+spectrogram, and run the 6-fold FSDD speaker rotation.
+
+44
+00:03:28.430 --> 00:03:33.705
+Compare zero-shot versus refitted Wav2Vec2-to-Whisper
+transfer, plus the
+
+45
+00:03:33.705 --> 00:03:36.562
+separately scored Tamil-English parser.
+
+46
+00:03:36.982 --> 00:03:42.856
+Press Command-K or slash anywhere to jump between scenes,
+harm filters, GPU
+
+47
+00:03:42.856 --> 00:03:44.658
+telemetry, and exports.
+
+48
+00:03:45.078 --> 00:03:52.611
+Launch ./halfsecond-studio/start.sh, open localhost 8000,
+and run make verify
+
+49
+00:03:52.611 --> 00:03:54.274
+for all 38 tests.
+
+50
+00:03:54.274 --> 00:03:59.557
+See HalfSecond_Studio_Guide.pdf for full instructions.
+
+51
+00:03:59.557 --> 00:04:01.514
+Thanks for watching.

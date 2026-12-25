@@ -13,6 +13,8 @@
 [![Evidence](https://img.shields.io/badge/starter%20scores-SIMULATED%20ONLY-f59e0b?style=flat-square)](DATA_CARD.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-4de4ae?style=flat-square)](LICENSE)
 
+[**4K Demo Video**](demo/HalfSecond_Studio_Demo_4K.mp4) ·
+[**Project & Interface PDF**](HalfSecond_Studio_Guide.pdf) ·
 [**Quickstart**](#-quickstart-one-command) ·
 [**Research Protocol**](PROTOCOL.md) ·
 [**Architecture**](docs/ARCHITECTURE.md) ·
@@ -42,6 +44,18 @@ Transcript Word Error Rate (WER) can look acceptable while a single misrecognize
 $$\mathrm{gain}(w, q) = \mathbf{1}[F(z[w], q) = y] - \mathbf{1}[F(z, q) = y] \in \{-1\text{ harm},\ 0\text{ unchanged},\ +1\text{ repair}\}$$
 
 and ranks candidates by $P(\text{repair}) - P(\text{harm})$, skipping replay (or asking targeted confirmation) whenever expected gain falls below a development-tuned threshold $\tau$.
+
+---
+
+## Demo Video (4K UHD) & Project Guide PDF
+
+- **4K Narrated & Captioned Demo Video (`3840×2160` H.264 + neural voiceover)**: [`demo/HalfSecond_Studio_Demo_4K.mp4`](demo/HalfSecond_Studio_Demo_4K.mp4)
+  - Sidecar captions: [`demo/HalfSecond_Studio_Demo_4K.srt`](demo/HalfSecond_Studio_Demo_4K.srt) · [`demo/HalfSecond_Studio_Demo_4K.vtt`](demo/HalfSecond_Studio_Demo_4K.vtt)
+  - Full walkthrough covering all 8 interactive 3D scenes, Call #20 (`−1` harm), Call #7 (`+1` repair), PyTorch Transformer sweep, 2,000-resample paired bootstrap, Dispatch fault injection, RFC 7587 byte trap, Codec Lab, and quickstart commands.
+- **Illustrated Project & Interface Guide (10-page PDF)**: [`HalfSecond_Studio_Guide.pdf`](HalfSecond_Studio_Guide.pdf)
+- **Original Research Blueprint (11-page PDF)**: [`HalfSecond_Blueprint.pdf`](HalfSecond_Blueprint.pdf)
+
+> **GitHub Website Link Note**: The repository's **About → Website** link points to `http://127.0.0.1:8000`, the local HalfSecond Studio URL served after running `./halfsecond-studio/start.sh` (or `docker compose up --build`).
 
 ---
 
@@ -138,6 +152,9 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full details and diagrams.
 ```text
 .
 ├── HalfSecond/                 # Original starter benchmark & notebook (preserved)
+├── demo/                       # 4K UHD narrated demo video (.mp4) + captions (.srt, .vtt)
+├── HalfSecond_Studio_Guide.pdf # Illustrated 10-page project & 8-scene interface guide
+├── HalfSecond_Blueprint.pdf    # Original 11-page research blueprint
 ├── halfsecond-studio/
 │   ├── backend/                # FastAPI, PyTorch Transformer, stats, DSP, transport, SQLite cache
 │   ├── frontend/               # Zero-build ES modules + custom WebGL2 / GLSL ES 3.00 3D engine
